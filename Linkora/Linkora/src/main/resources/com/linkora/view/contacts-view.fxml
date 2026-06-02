@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.linkora.controller.ContactsController">
+
+    <top>
+        <HBox styleClass="filter-bar" spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="10" bottom="10" left="0" right="0"/></padding>
+            <Label text="Категория:" styleClass="filter-label"/>
+            <ComboBox fx:id="categoryFilter" styleClass="filter-combo"
+                      prefWidth="180" onAction="#onCategoryChanged"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ListView fx:id="contactsList" styleClass="contacts-list"/>
+    </center>
+
+</BorderPane>

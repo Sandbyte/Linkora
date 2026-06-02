@@ -1,0 +1,613 @@
+/* ══════════════════════════════════════════════════════════════
+   Linkora — Dark Theme (полное покрытие всех текстовых элементов)
+   Base: #1e1b2e  Accent: #7c3aed
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Root ───────────────────────────────────────────────────── */
+.root-box {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #1e1b2e 0%, #231f38 50%, #1a1730 100%);
+}
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color: rgba(30,27,46,0.92);
+    -fx-border-color: transparent rgba(120,80,220,0.25) transparent transparent;
+}
+.brand-name {
+    -fx-text-fill: #e9d5ff;
+}
+.nav-section-header {
+    -fx-text-fill: #7c5fbf;
+}
+.nav-item-text {
+    -fx-text-fill: #c4b5fd;
+}
+.nav-icon {
+    -fx-text-fill: #9b7fd4;
+}
+.nav-item:hover {
+    -fx-background-color: rgba(139,92,246,0.15);
+}
+.nav-item-active {
+    -fx-background-color: rgba(124,58,237,0.25);
+}
+.nav-count {
+    -fx-text-fill: #7c5fbf;
+}
+
+/* Labels section */
+.labels-section {
+    -fx-border-color: rgba(120,80,220,0.2) transparent transparent transparent;
+}
+.labels-title {
+    -fx-text-fill: #7c5fbf;
+}
+.add-tag-btn {
+    -fx-text-fill: #7c5fbf;
+}
+.add-tag-btn:hover {
+    -fx-background-color: rgba(139,92,246,0.18);
+    -fx-text-fill: #a78bfa;
+}
+/* Tags scroll */
+.tags-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background: transparent;
+}
+.tags-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.tags-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(124,58,237,0.45);
+}
+/* Settings row */
+.settings-row:hover {
+    -fx-background-color: rgba(139,92,246,0.15);
+}
+
+.tag-sidebar-name {
+    -fx-text-fill: #c4b5fd;
+}
+.tag-sidebar-count {
+    -fx-text-fill: #7c5fbf;
+}
+.tag-sidebar-row:hover {
+    -fx-background-color: rgba(139,92,246,0.12);
+}
+.tag-sidebar-row-active {
+    -fx-background-color: rgba(124,58,237,0.22);
+}
+.tag-edit-btn {
+    -fx-text-fill: #7c5fbf;
+}
+.tag-edit-btn:hover {
+    -fx-background-color: rgba(139,92,246,0.2);
+    -fx-text-fill: #c4b5fd;
+}
+.tag-delete-btn {
+    -fx-text-fill: #7c5fbf;
+}
+.tag-delete-btn:hover {
+    -fx-background-color: rgba(220,38,38,0.18);
+    -fx-text-fill: #f87171;
+}
+
+/* Theme toggle */
+.theme-row {
+    -fx-border-color: rgba(120,80,220,0.2) transparent transparent transparent;
+}
+.theme-label {
+    -fx-text-fill: #c4b5fd;
+}
+.toggle-track {
+    -fx-background-color: #4b4270;
+}
+.toggle-track.toggle-on {
+    -fx-background-color: #7c3aed;
+}
+.toggle-thumb {
+    -fx-background-color: #e9d5ff;
+}
+
+/* ── Center column ──────────────────────────────────────────── */
+.center-column {
+    -fx-background-color: rgba(28,24,42,0.6);
+}
+.center-header {
+    -fx-border-color: transparent transparent rgba(124,58,237,0.2) transparent;
+}
+.center-title {
+    -fx-text-fill: #e9d5ff;
+}
+
+/* Search */
+.search-field {
+    -fx-background-color: rgba(40,34,66,0.7);
+    -fx-border-color: rgba(124,58,237,0.3);
+    -fx-text-fill: #e9d5ff;
+    -fx-prompt-text-fill: #5b4a7a;
+}
+.search-field:focused {
+    -fx-background-color: rgba(50,42,80,0.85);
+    -fx-border-color: rgba(124,58,237,0.6);
+}
+
+/* Filter chips */
+.filter-chip {
+    -fx-background-color: rgba(40,34,66,0.6);
+    -fx-border-color: rgba(124,58,237,0.3);
+    -fx-text-fill: #a78bfa;
+}
+.filter-chip:hover {
+    -fx-background-color: rgba(124,58,237,0.15);
+}
+.filter-chip-active {
+    -fx-background-color: rgba(124,58,237,0.28);
+    -fx-border-color: rgba(124,58,237,0.55);
+    -fx-text-fill: #ddd6fe;
+}
+
+/* Contact list */
+.contact-card {
+    -fx-background-color: rgba(40,34,66,0.55);
+    -fx-border-color: rgba(80,60,140,0.35);
+}
+.contact-card:hover {
+    -fx-background-color: rgba(50,42,80,0.75);
+}
+.contact-card.card-selected {
+    -fx-background-color: rgba(70,52,115,0.8);
+    -fx-border-color: rgba(124,58,237,0.6);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+.card-name {
+    -fx-text-fill: #e9d5ff;
+    -fx-text-overrun: ellipsis;
+}
+.card-sub {
+    -fx-text-fill: #a78bfa;
+    -fx-text-overrun: ellipsis;
+}
+.card-time {
+    -fx-text-fill: #5b4a7a;
+}
+.placeholder-label {
+    -fx-text-fill: #5b4a7a;
+}
+
+/* ── Detail panel ───────────────────────────────────────────── */
+.detail-panel {
+    -fx-background-color: rgba(30,27,46,0.85);
+    -fx-border-color: transparent transparent transparent rgba(120,80,220,0.25);
+}
+.detail-placeholder {
+    -fx-text-fill: #5b4a7a;
+}
+.detail-top {
+    -fx-border-color: transparent transparent rgba(124,58,237,0.2) transparent;
+}
+.detail-name {
+    -fx-text-fill: #e9d5ff;
+}
+.detail-role {
+    -fx-text-fill: #7c5fbf;
+}
+.detail-section-label {
+    -fx-text-fill: #7c5fbf;
+}
+.detail-section-label-sm {
+    -fx-text-fill: #7c5fbf;
+}
+.detail-add-btn {
+    -fx-text-fill: #7c5fbf;
+}
+.detail-add-btn:hover {
+    -fx-background-color: rgba(139,92,246,0.15);
+    -fx-text-fill: #a78bfa;
+}
+
+/* Contact info grid */
+.detail-field-label {
+    -fx-text-fill: #9580c8;
+}
+.detail-field-value {
+    -fx-text-fill: #ddd6fe;
+}
+.link-value {
+    -fx-text-fill: #a78bfa;
+}
+/* Compound selector wins over single-class rules — ensures phone/email colours apply */
+.detail-field-value.link-value {
+    -fx-text-fill: #a78bfa;
+}
+
+/* Action buttons */
+.d-btn {
+    -fx-background-color: rgba(40,34,66,0.7);
+    -fx-border-color: rgba(124,58,237,0.35);
+    -fx-text-fill: #a78bfa;
+}
+.d-btn:hover {
+    -fx-background-color: rgba(50,42,80,0.85);
+}
+
+/* Notes */
+.note-box {
+    -fx-background-color: rgba(60,45,100,0.4);
+    -fx-border-color: rgba(124,58,237,0.3);
+}
+.note-title {
+    -fx-text-fill: #ddd6fe;
+}
+.note-content {
+    -fx-text-fill: #ddd6fe;
+}
+.note-date {
+    -fx-text-fill: #5b4a7a;
+}
+.note-delete-btn {
+    -fx-background-color: rgba(60,45,100,0.85);
+    -fx-text-fill: #a78bfa;
+}
+.note-delete-btn:hover {
+    -fx-background-color: rgba(124,58,237,0.3);
+}
+
+/* Reminders */
+.reminder-row {
+    -fx-border-color: transparent transparent rgba(124,58,237,0.12) transparent;
+}
+.reminder-text {
+    -fx-text-fill: #ddd6fe;
+}
+.reminder-date {
+    -fx-text-fill: #7c5fbf;
+}
+
+/* ── Detail scroll viewport ──────────────────────────────────── */
+.detail-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+.detail-scroll > .viewport {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+}
+
+/* ── Contact / Event form ────────────────────────────────────── */
+.form-pane {
+    -fx-background-color: rgba(30,27,46,0.98);
+}
+.form-root {
+    -fx-background-color: rgba(30,27,46,0.98);
+}
+.form-header {
+    -fx-background-color: rgba(30,27,46,0.98);
+    -fx-border-color: transparent transparent rgba(124,58,237,0.2) transparent;
+}
+.form-footer {
+    -fx-background-color: rgba(30,27,46,0.98);
+    -fx-border-color: rgba(124,58,237,0.2) transparent transparent transparent;
+}
+.form-title {
+    -fx-text-fill: #e9d5ff;
+}
+.field-label {
+    -fx-text-fill: #a78bfa;
+}
+.form-field {
+    -fx-background-color: rgba(40,34,66,0.8);
+    -fx-border-color: rgba(124,58,237,0.3);
+    -fx-text-fill: #e9d5ff;
+    -fx-prompt-text-fill: #5b4a7a;
+}
+.form-field:focused {
+    -fx-background-color: rgba(50,42,80,0.9);
+    -fx-border-color: #7c3aed;
+}
+/* TextArea внутри имеет собственный content-узел, который нужно красить отдельно */
+TextArea.form-field {
+    -fx-control-inner-background: rgba(40,34,66,0.8);
+    -fx-highlight-fill: rgba(124,58,237,0.45);
+    -fx-highlight-text-fill: #e9d5ff;
+}
+TextArea.form-field .content {
+    -fx-background-color: rgba(40,34,66,0.8);
+    -fx-text-fill: #e9d5ff;
+}
+TextArea.form-field:focused .content {
+    -fx-background-color: rgba(50,42,80,0.9);
+}
+.form-buttons {
+    -fx-padding: 16 24 24 24;
+    -fx-border-color: rgba(124,58,237,0.2) transparent transparent transparent;
+}
+.btn-secondary {
+    -fx-background-color: rgba(40,34,66,0.7);
+    -fx-text-fill: #a78bfa;
+    -fx-border-color: rgba(124,58,237,0.3);
+}
+.btn-secondary:hover {
+    -fx-background-color: rgba(50,42,80,0.85);
+}
+.form-tag-pill {
+    -fx-background-color: rgba(60,45,100,0.5);
+    -fx-border-color: rgba(124,58,237,0.35);
+}
+.form-tag-name {
+    -fx-text-fill: #c4b5fd;
+}
+.btn-new-tag {
+    -fx-background-color: rgba(124,58,237,0.2);
+    -fx-text-fill: #c4b5fd;
+}
+.btn-new-tag:hover {
+    -fx-background-color: rgba(124,58,237,0.35);
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: rgba(40,34,66,0.8);
+    -fx-border-color: rgba(124,58,237,0.3);
+}
+.combo-box .list-cell {
+    -fx-text-fill: #e9d5ff;
+    -fx-background-color: transparent;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: rgba(35,30,55,0.98);
+    -fx-border-color: rgba(124,58,237,0.4);
+}
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: #ddd6fe;
+    -fx-background-color: transparent;
+}
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: rgba(124,58,237,0.2);
+}
+
+/* DatePicker */
+.date-picker {
+    -fx-background-color: rgba(40,34,66,0.8);
+    -fx-border-color: rgba(124,58,237,0.3);
+}
+.date-picker .text-field {
+    -fx-text-fill: #e9d5ff;
+    -fx-background-color: transparent;
+}
+
+/* ── Import button ──────────────────────────────────────────────── */
+.btn-import {
+    -fx-background-color: rgba(40,34,66,0.7);
+    -fx-border-color: rgba(124,58,237,0.35);
+    -fx-text-fill: #a78bfa;
+}
+.btn-import:hover {
+    -fx-background-color: rgba(50,42,80,0.85);
+    -fx-border-color: rgba(124,58,237,0.6);
+}
+
+/* ── Import dialog ──────────────────────────────────────────────── */
+.import-pane {
+    -fx-background-color: rgba(30,27,46,0.98);
+}
+.import-step-badge {
+    -fx-text-fill: #c4b5fd;
+    -fx-background-color: rgba(124,58,237,0.2);
+}
+.platform-card {
+    -fx-background-color: rgba(50,40,80,0.5);
+    -fx-border-color: rgba(124,58,237,0.25);
+}
+.platform-card-title {
+    -fx-text-fill: #e9d5ff;
+}
+.step-text {
+    -fx-text-fill: #ddd6fe;
+}
+.import-hint-label {
+    -fx-text-fill: #c4b5fd;
+}
+.btn-choose-file {
+    -fx-background-color: rgba(124,58,237,0.1);
+    -fx-border-color: rgba(124,58,237,0.45);
+    -fx-text-fill: #c4b5fd;
+}
+.btn-choose-file:hover {
+    -fx-background-color: rgba(124,58,237,0.2);
+}
+.import-file-name {
+    -fx-text-fill: #c4b5fd;
+}
+.import-preview-box {
+    -fx-background-color: rgba(50,40,80,0.4);
+    -fx-border-color: rgba(124,58,237,0.2);
+}
+.import-preview-count {
+    -fx-text-fill: #e9d5ff;
+}
+.preview-contact-row {
+    -fx-text-fill: #c4b5fd;
+}
+.import-result-title {
+    -fx-text-fill: #e9d5ff;
+}
+.import-result-stats {
+    -fx-background-color: rgba(50,40,80,0.45);
+    -fx-border-color: rgba(124,58,237,0.25);
+}
+.import-stats-divider {
+    -fx-background-color: rgba(124,58,237,0.25);
+}
+.skipped-name-label {
+    -fx-text-fill: #a78bfa;
+}
+
+/* ── Graph view ─────────────────────────────────────────────────── */
+.graph-panel {
+    -fx-background-color: rgba(30,27,46,0.92);
+    -fx-border-color: transparent rgba(120,80,220,0.25) transparent transparent;
+}
+.graph-canvas-area {
+    -fx-background-color: rgba(20,17,35,0.5);
+}
+.graph-detail-panel {
+    -fx-background-color: rgba(30,27,46,0.85);
+    -fx-border-color: transparent transparent transparent rgba(120,80,220,0.25);
+}
+.graph-mode-btn {
+    -fx-background-color: rgba(40,34,66,0.7);
+    -fx-border-color: rgba(124,58,237,0.3);
+    -fx-text-fill: #a78bfa;
+}
+.graph-mode-btn-active {
+    -fx-background-color: rgba(124,58,237,0.28);
+    -fx-border-color: rgba(124,58,237,0.6);
+    -fx-text-fill: #e9d5ff;
+}
+.graph-combo {
+    -fx-background-color: rgba(40,34,66,0.8);
+    -fx-border-color: rgba(124,58,237,0.3);
+}
+.graph-combo .list-cell {
+    -fx-text-fill: #e9d5ff;
+}
+.graph-legend-label {
+    -fx-text-fill: #c4b5fd;
+}
+.graph-stat-label {
+    -fx-text-fill: #c4b5fd;
+}
+.graph-action-btn {
+    -fx-background-color: rgba(40,34,66,0.7);
+    -fx-border-color: rgba(124,58,237,0.35);
+    -fx-text-fill: #a78bfa;
+}
+.graph-action-btn:hover {
+    -fx-background-color: rgba(50,42,80,0.85);
+}
+.graph-rel-name { -fx-text-fill: #e9d5ff; }
+.graph-rel-type { -fx-text-fill: #7c5fbf; }
+.graph-rel-dots { -fx-text-fill: #c4b5fd; }
+
+/* ── Cluster toolbar ────────────────────────────────────────────── */
+.cluster-toolbar {
+    -fx-background-color: rgba(28,24,42,0.6);
+    -fx-border-color: transparent transparent rgba(124,58,237,0.2) transparent;
+}
+
+/* ── Statistics view ──────────────────────────────────────────── */
+.stats-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background: transparent;
+}
+.stats-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.stat-card {
+    -fx-background-color: rgba(40,34,66,0.55);
+    -fx-border-color: rgba(124,58,237,0.25);
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+}
+.stat-card-value {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+.stat-card-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7c5fbf;
+}
+
+/* ── Settings screen ─────────────────────────────────────────── */
+.settings-pane { -fx-background-color: rgba(30,27,46,0.98); }
+.settings-tabs-panel {
+    -fx-background-color: rgba(25,22,40,0.7);
+    -fx-border-color: transparent rgba(120,80,220,0.25) transparent transparent;
+}
+.settings-panel-title { -fx-text-fill: #e9d5ff; }
+.settings-tab:hover { -fx-background-color: rgba(124,58,237,0.15); }
+.settings-tab-active { -fx-background-color: rgba(124,58,237,0.25); }
+.settings-tab-text { -fx-text-fill: #c4b5fd; }
+.settings-section-title { -fx-text-fill: #e9d5ff; }
+.settings-group-label { -fx-text-fill: #a78bfa; }
+.days-chip { -fx-background-color: rgba(60,45,100,0.5); -fx-border-color: rgba(124,58,237,0.4); }
+.days-chip-text { -fx-text-fill: #c4b5fd; }
+.days-chip-remove { -fx-text-fill: #7c5fbf; }
+.days-chip-remove:hover { -fx-text-fill: #a78bfa; }
+.settings-saved-label { -fx-text-fill: #34d399; }
+
+/* Settings ScrollPane transparency */
+.form-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+}
+.form-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* RadioButton in dark mode */
+.radio-button {
+    -fx-text-fill: #c4b5fd;
+}
+.radio-button > .radio {
+    -fx-background-color: rgba(40,34,66,0.9);
+    -fx-border-color: rgba(124,58,237,0.5);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+}
+.radio-button:selected > .radio {
+    -fx-border-color: #7c3aed;
+}
+.radio-button:selected > .radio > .dot {
+    -fx-background-color: #7c3aed;
+}
+.radio-button:hover > .radio {
+    -fx-border-color: #a78bfa;
+}
+
+/* CheckBox in dark mode */
+.check-box {
+    -fx-text-fill: #c4b5fd;
+}
+.check-box > .box {
+    -fx-background-color: rgba(40,34,66,0.9);
+    -fx-border-color: rgba(124,58,237,0.5);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.check-box:selected > .box {
+    -fx-background-color: #7c3aed;
+    -fx-border-color: #7c3aed;
+}
+.check-box:selected > .box > .mark {
+    -fx-background-color: white;
+}
+.check-box:hover > .box {
+    -fx-border-color: #a78bfa;
+}
+
+/* ── Notification popup ──────────────────────────────────────── */
+.notification-popup {
+    -fx-background-color: rgba(30,27,46,0.98);
+    -fx-border-color: rgba(124,58,237,0.4);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 18, 0, 0, 4);
+}
+.notif-title { -fx-text-fill: #e9d5ff; }
+.notif-message { -fx-text-fill: #ddd6fe; }
+
+/* ── Danger zone ─────────────────────────────────────────────── */
+.danger-zone-box {
+    -fx-background-color: rgba(220,38,38,0.10);
+    -fx-border-color: rgba(220,38,38,0.35);
+}
+.danger-zone-title { -fx-text-fill: #fca5a5; }

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.linkora.controller.ContactFormController"
+      styleClass="form-pane" spacing="0">
+
+    <Label fx:id="formTitle" text="Новый контакт" styleClass="form-title"/>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+        <VBox spacing="16" styleClass="form-body">
+            <padding><Insets top="4" bottom="8" left="0" right="6"/></padding>
+
+            <!-- Имя / Фамилия -->
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Имя *" styleClass="field-label"/>
+                    <TextField fx:id="firstNameField" promptText="Имя" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Фамилия" styleClass="field-label"/>
+                    <TextField fx:id="lastNameField" promptText="Фамилия" styleClass="form-field"/>
+                </VBox>
+            </HBox>
+
+            <!-- Телефон / День рождения -->
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Телефон" styleClass="field-label"/>
+                    <TextField fx:id="phoneField" promptText="+7 (999) 000-00-00" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="День рождения" styleClass="field-label"/>
+                    <DatePicker fx:id="birthdayPicker" styleClass="form-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Доп. телефон / Дата знакомства -->
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Доп. телефон" styleClass="field-label"/>
+                    <TextField fx:id="phone2Field" promptText="+7 (999) 000-00-00" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Дата знакомства" styleClass="field-label"/>
+                    <DatePicker fx:id="meetDatePicker" styleClass="form-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Должность / Компания -->
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Должность" styleClass="field-label"/>
+                    <TextField fx:id="jobTitleField" promptText="Должность" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Компания" styleClass="field-label"/>
+                    <TextField fx:id="companyField" promptText="Название компании" styleClass="form-field"/>
+                </VBox>
+            </HBox>
+
+            <!-- Email -->
+            <VBox spacing="4">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="example@mail.com" styleClass="form-field"/>
+            </VBox>
+
+            <!-- Адрес -->
+            <VBox spacing="4">
+                <Label text="Адрес" styleClass="field-label"/>
+                <TextField fx:id="addressField" promptText="Город, улица, дом" styleClass="form-field"/>
+            </VBox>
+
+            <!-- Интересы -->
+            <VBox spacing="4">
+                <Label text="Интересы" styleClass="field-label"/>
+                <TextField fx:id="interestsField" promptText="Музыка, спорт, путешествия…" styleClass="form-field"/>
+            </VBox>
+
+            <!-- Метки -->
+            <VBox spacing="8">
+                <Label text="Метки" styleClass="field-label"/>
+                <FlowPane fx:id="tagsFlowPane" hgap="6" vgap="6"
+                          styleClass="form-tags-flow"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="addTagCombo" promptText="Добавить существующую…"
+                              styleClass="form-field" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="＋ Новая" styleClass="btn-new-tag" onAction="#onCreateTag"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+
+    <!-- Кнопки -->
+    <HBox styleClass="form-buttons" spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Отмена" styleClass="btn-secondary" onAction="#onCancel"/>
+        <Button text="Сохранить" styleClass="btn-primary" onAction="#onSave" defaultButton="true"/>
+    </HBox>
+
+</VBox>

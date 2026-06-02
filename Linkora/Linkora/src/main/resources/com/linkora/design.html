@@ -1,0 +1,247 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{display:flex;height:620px;border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;background:linear-gradient(135deg,#e8e0ff 0%,#f3f0ff 40%,#faf8ff 100%)}
+.sidebar{width:200px;flex-shrink:0;background:rgba(255,255,255,0.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-right:1px solid rgba(120,80,220,0.13);display:flex;flex-direction:column}
+.brand{padding:22px 18px 18px;display:flex;align-items:center;gap:10px}
+.brand-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:15px;font-weight:600;color:#3b0764;letter-spacing:-0.3px}
+.nav{flex:1;padding:4px 10px}
+.nav-section{font-size:9px;font-weight:600;color:#a78bfa;letter-spacing:0.08em;text-transform:uppercase;padding:12px 8px 4px}
+.ni{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;margin-bottom:1px;cursor:pointer;font-size:13px;color:#6d28d9;font-weight:500}
+.ni:hover{background:rgba(139,92,246,0.1)}
+.ni.active{background:rgba(124,58,237,0.15);color:#5b21b6}
+.ni-ic{width:15px;height:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ni-count{margin-left:auto;font-size:11px;color:#a78bfa;font-weight:500}
+.labels-section{padding:8px 10px 16px}
+.lbl-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 8px}
+.lbl-title{font-size:9px;font-weight:600;color:#a78bfa;letter-spacing:0.08em;text-transform:uppercase}
+.lbl-add{font-size:16px;color:#a78bfa;cursor:pointer;line-height:1}
+.label-pill{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:7px;margin-bottom:2px;cursor:pointer}
+.label-pill:hover{background:rgba(139,92,246,0.08)}
+.lp-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:rgba(255,255,255,0.3);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.main-top{padding:20px 20px 0}
+.main-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.main-title{font-size:20px;font-weight:700;color:#3b0764;letter-spacing:-0.5px}
+.btn-add{display:flex;align-items:center;gap:6px;padding:7px 14px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer}
+.search-wrap{position:relative;margin-bottom:12px}
+.search-wrap input{width:100%;padding:8px 14px 8px 34px;border-radius:10px;border:1px solid rgba(124,58,237,0.2);background:rgba(255,255,255,0.55);font-size:12px;color:#3b0764;outline:none}
+.search-wrap input::placeholder{color:#c4b5fd}
+.search-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%)}
+.filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.fchip{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid rgba(124,58,237,0.2);color:#7c3aed;background:rgba(255,255,255,0.5)}
+.fchip.active{background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.4);color:#5b21b6}
+.contact-list{flex:1;overflow-y:auto;padding:8px 20px 16px}
+.c-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin-bottom:5px;background:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.8);cursor:pointer}
+.c-item:hover{background:rgba(255,255,255,0.75)}
+.c-item.selected{background:rgba(255,255,255,0.8);border-color:rgba(124,58,237,0.3)}
+.ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.a1{background:linear-gradient(135deg,#ddd6fe,#c4b5fd);color:#4c1d95}
+.a2{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#064e3b}
+.a3{background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#831843}
+.a4{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#1e3a8a}
+.a5{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f}
+.c-info{flex:1;min-width:0}
+.c-name{font-size:13px;font-weight:600;color:#3b0764;margin-bottom:2px}
+.c-sub{font-size:11px;color:#7c3aed;opacity:0.7}
+.c-labels{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.clabel{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.cl1{background:#ede9fe;color:#5b21b6}
+.cl2{background:#d1fae5;color:#065f46}
+.cl3{background:#fce7f3;color:#9d174d}
+.cl4{background:#fef3c7;color:#92400e}
+.cl5{background:#dbeafe;color:#1e40af}
+.c-time{font-size:10px;color:#c4b5fd;white-space:nowrap}
+
+.detail{width:320px;flex-shrink:0;background:rgba(255,255,255,0.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-left:1px solid rgba(120,80,220,0.12);display:flex;flex-direction:column}
+.d-top{padding:24px 22px 16px;border-bottom:1px solid rgba(124,58,237,0.1);text-align:center}
+.d-ava{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ddd6fe,#c4b5fd);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#4c1d95;margin:0 auto 12px}
+.d-name{font-size:17px;font-weight:700;color:#3b0764;margin-bottom:3px;letter-spacing:-0.3px}
+.d-role{font-size:12px;color:#a78bfa;margin-bottom:14px}
+.d-labels{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
+.d-actions{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.d-btn{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid rgba(124,58,237,0.25);color:#7c3aed;background:rgba(255,255,255,0.6)}
+.d-btn.primary{background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;border:none}
+.d-body{flex:1;overflow-y:auto;padding:16px 22px}
+.d-section{font-size:9px;font-weight:700;color:#a78bfa;letter-spacing:0.08em;text-transform:uppercase;margin:16px 0 10px}
+.d-section:first-child{margin-top:0}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.d-row{display:flex;flex-direction:column;gap:3px}
+.d-lbl{font-size:10px;color:#c4b5fd;font-weight:500}
+.d-val{font-size:12px;color:#3b0764;font-weight:500}
+.d-val.link{color:#7c3aed}
+.note-box{background:rgba(237,233,254,0.45);border:1px solid rgba(167,139,250,0.25);border-radius:10px;padding:11px 13px;font-size:12px;color:#4c1d95;line-height:1.55;margin-bottom:8px}
+.rem-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(124,58,237,0.08)}
+.rem-dot{width:7px;height:7px;border-radius:50%;background:#7c3aed;flex-shrink:0}
+.rem-text{font-size:12px;color:#3b0764;flex:1;font-weight:500}
+.rem-date{font-size:11px;color:#a78bfa}
+</style>
+
+<div class="root">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="5" r="3" fill="rgba(255,255,255,0.9)"/>
+          <circle cx="3.5" cy="14" r="2" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="14.5" cy="14" r="2" fill="rgba(255,255,255,0.6)"/>
+          <line x1="9" y1="8" x2="3.5" y2="12" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
+          <line x1="9" y1="8" x2="14.5" y2="12" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <span class="brand-name">Linkora</span>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Главное</div>
+      <div class="ni active">
+        <div class="ni-ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#7c3aed" stroke-width="1.5"><circle cx="7" cy="4.5" r="2.5"/><path d="M2 12c0-2.76 2.24-5 5-5s5 2.24 5 5"/></svg></div>
+        Все контакты
+        <span class="ni-count">24</span>
+      </div>
+      <div class="ni">
+        <div class="ni-ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#7c3aed" stroke-width="1.5"><circle cx="3" cy="7" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="11" cy="11" r="2"/><line x1="5" y1="6.2" x2="9" y2="4"/><line x1="5" y1="7.8" x2="9" y2="10"/></svg></div>
+        Граф связей
+      </div>
+      <div class="ni">
+        <div class="ni-ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#7c3aed" stroke-width="1.5"><rect x="1" y="2" width="12" height="11" rx="2"/><line x1="4" y1="1" x2="4" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="1" y1="6" x2="13" y2="6"/></svg></div>
+        Напоминания
+        <span class="ni-count">3</span>
+      </div>
+      <div class="ni">
+        <div class="ni-ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#7c3aed" stroke-width="1.5"><polyline points="1,11 4,7 7,9 11,3 13,5"/></svg></div>
+        Статистика
+      </div>
+    </nav>
+    <div class="labels-section">
+      <div class="lbl-head">
+        <span class="lbl-title">Метки</span>
+        <span class="lbl-add">+</span>
+      </div>
+      <div class="label-pill"><div class="lp-dot" style="background:#7c3aed"></div><span style="color:#4c1d95;font-size:12px;font-weight:500">Коллега</span><span style="margin-left:auto;font-size:10px;color:#a78bfa">8</span></div>
+      <div class="label-pill"><div class="lp-dot" style="background:#059669"></div><span style="color:#064e3b;font-size:12px;font-weight:500">Друг</span><span style="margin-left:auto;font-size:10px;color:#a78bfa">6</span></div>
+      <div class="label-pill"><div class="lp-dot" style="background:#db2777"></div><span style="color:#831843;font-size:12px;font-weight:500">Клиент</span><span style="margin-left:auto;font-size:10px;color:#a78bfa">5</span></div>
+      <div class="label-pill"><div class="lp-dot" style="background:#d97706"></div><span style="color:#78350f;font-size:12px;font-weight:500">Партнёр</span><span style="margin-left:auto;font-size:10px;color:#a78bfa">3</span></div>
+      <div class="label-pill"><div class="lp-dot" style="background:#2563eb"></div><span style="color:#1e3a8a;font-size:12px;font-weight:500">Ментор</span><span style="margin-left:auto;font-size:10px;color:#a78bfa">2</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="main-top">
+      <div class="main-header">
+        <span class="main-title">Контакты</span>
+        <button class="btn-add">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+          Добавить
+        </button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-ic" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#c4b5fd" stroke-width="1.5"><circle cx="6" cy="6" r="4"/><line x1="9.5" y1="9.5" x2="13" y2="13"/></svg>
+        <input placeholder="Поиск по имени, компании, метке…" readonly/>
+      </div>
+      <div class="filters">
+        <div class="fchip active">Все</div>
+        <div class="fchip">Коллеги</div>
+        <div class="fchip">Друзья</div>
+        <div class="fchip">Клиенты</div>
+      </div>
+    </div>
+    <div class="contact-list">
+      <div class="c-item selected">
+        <div class="ava a1">АИ</div>
+        <div class="c-info">
+          <div class="c-name">Алексей Иванов</div>
+          <div class="c-sub">Product Manager · Яндекс</div>
+          <div class="c-labels"><span class="clabel cl1">коллега</span><span class="clabel cl5">ментор</span></div>
+        </div>
+        <div class="c-time">3 дня</div>
+      </div>
+      <div class="c-item">
+        <div class="ava a2">МС</div>
+        <div class="c-info">
+          <div class="c-name">Мария Смирнова</div>
+          <div class="c-sub">UX Designer · Фриланс</div>
+          <div class="c-labels"><span class="clabel cl2">друг</span></div>
+        </div>
+        <div class="c-time">сегодня</div>
+      </div>
+      <div class="c-item">
+        <div class="ava a3">ДК</div>
+        <div class="c-info">
+          <div class="c-name">Дмитрий Козлов</div>
+          <div class="c-sub">CEO · StartupXYZ</div>
+          <div class="c-labels"><span class="clabel cl3">клиент</span><span class="clabel cl4">партнёр</span></div>
+        </div>
+        <div class="c-time">2 нед.</div>
+      </div>
+      <div class="c-item">
+        <div class="ava a4">НП</div>
+        <div class="c-info">
+          <div class="c-name">Наталья Попова</div>
+          <div class="c-sub">Маркетинг · Сбер</div>
+          <div class="c-labels"><span class="clabel cl1">коллега</span></div>
+        </div>
+        <div class="c-time">вчера</div>
+      </div>
+      <div class="c-item">
+        <div class="ava a5">РМ</div>
+        <div class="c-info">
+          <div class="c-name">Роман Михайлов</div>
+          <div class="c-sub">Backend Dev · VK</div>
+          <div class="c-labels"><span class="clabel cl2">друг</span><span class="clabel cl1">коллега</span></div>
+        </div>
+        <div class="c-time">1 мес.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail">
+    <div class="d-top">
+      <div class="d-ava">АИ</div>
+      <div class="d-name">Алексей Иванов</div>
+      <div class="d-role">Product Manager · Яндекс</div>
+      <div class="d-labels">
+        <span class="clabel cl1">коллега</span>
+        <span class="clabel cl5">ментор</span>
+      </div>
+      <div class="d-actions">
+        <div class="d-btn">Изменить</div>
+        <div class="d-btn primary">Написать</div>
+      </div>
+    </div>
+    <div class="d-body">
+      <div class="d-section">Контакты</div>
+      <div class="d-grid">
+        <div class="d-row">
+          <div class="d-lbl">Телефон</div>
+          <div class="d-val link">+7 916 123 45 67</div>
+        </div>
+        <div class="d-row">
+          <div class="d-lbl">Email</div>
+          <div class="d-val link">a.ivanov@ya.ru</div>
+        </div>
+        <div class="d-row">
+          <div class="d-lbl">День рождения</div>
+          <div class="d-val">12 марта 1991</div>
+        </div>
+        <div class="d-row">
+          <div class="d-lbl">Компания</div>
+          <div class="d-val">Яндекс</div>
+        </div>
+      </div>
+      <div class="d-section">Заметки</div>
+      <div class="note-box">Познакомились на ProductSense. Работает над рекомендательной системой. Хочет обсудить подход к A/B тестам.</div>
+      <div class="d-section">Напоминания</div>
+      <div class="rem-row">
+        <div class="rem-dot"></div>
+        <div class="rem-text">Написать про проект</div>
+        <div class="rem-date">Пт 2 мая</div>
+      </div>
+      <div class="rem-row">
+        <div class="rem-dot"></div>
+        <div class="rem-text">День рождения</div>
+        <div class="rem-date">12 марта</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="Infinity" maxWidth="Infinity" spacing="0" styleClass="form-root"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.linkora.controller.EventFormController">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" styleClass="form-header">
+        <padding><Insets bottom="16" left="24" right="24" top="20" /></padding>
+        <Label fx:id="formTitle" styleClass="form-title" text="Новое событие" HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <!-- Scrollable body -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+        <VBox spacing="14" styleClass="form-body">
+            <padding><Insets bottom="20" left="24" right="24" top="20" /></padding>
+
+            <!-- Title -->
+            <Label text="Название *" styleClass="field-label" />
+            <TextField fx:id="titleField" styleClass="form-field" promptText="Название события" />
+
+            <!-- Description -->
+            <Label text="Описание" styleClass="field-label" />
+            <TextArea fx:id="descriptionArea" styleClass="form-field" promptText="Описание (необязательно)"
+                      prefRowCount="3" wrapText="true" />
+
+            <!-- Date -->
+            <Label text="Дата *" styleClass="field-label" />
+            <DatePicker fx:id="datePicker" maxWidth="Infinity" styleClass="form-field" />
+
+            <!-- Time -->
+            <Label text="Время" styleClass="field-label" />
+            <TextField fx:id="timeField" styleClass="form-field" promptText="ЧЧ:ММ (необязательно)" />
+
+            <!-- Location -->
+            <Label text="Место проведения" styleClass="field-label" />
+            <TextField fx:id="locationField" styleClass="form-field" promptText="Адрес или название места" />
+
+            <!-- Participants -->
+            <Label text="Участники" styleClass="field-label" />
+            <VBox fx:id="contactSearchContainer" spacing="6">
+                <TextField fx:id="contactSearchField" styleClass="form-field"
+                           promptText="Начните вводить имя контакта…" />
+            </VBox>
+            <FlowPane fx:id="selectedContactsFlow" hgap="6" vgap="6" />
+
+            <!-- Validation hint -->
+            <Label fx:id="errorLabel" styleClass="settings-saved-label"
+                   text="" managed="true" visible="true"
+                   style="-fx-text-fill: #dc2626;" />
+        </VBox>
+    </ScrollPane>
+
+    <!-- Footer buttons -->
+    <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="form-footer">
+        <padding><Insets bottom="16" left="24" right="24" top="12" /></padding>
+        <Button onAction="#onCancel" styleClass="d-btn" text="Отмена" />
+        <Button onAction="#onSave" styleClass="btn-add" text="Сохранить" />
+    </HBox>
+</VBox>

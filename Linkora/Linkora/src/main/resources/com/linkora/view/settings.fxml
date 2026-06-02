@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox maxHeight="Infinity" maxWidth="Infinity" styleClass="settings-pane"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.linkora.controller.SettingsController">
+
+    <!-- Left tab panel -->
+    <VBox minWidth="180" maxWidth="180" styleClass="settings-tabs-panel" maxHeight="Infinity">
+        <Label text="Настройки" styleClass="settings-panel-title" />
+
+        <HBox fx:id="tabReminders" alignment="CENTER_LEFT" spacing="8"
+              styleClass="settings-tab settings-tab-active" onMouseClicked="#switchTab">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label text="🔔" styleClass="nav-icon"/>
+            <Label text="Напоминания" styleClass="settings-tab-text"/>
+        </HBox>
+
+        <HBox fx:id="tabAppearance" alignment="CENTER_LEFT" spacing="8"
+              styleClass="settings-tab" onMouseClicked="#switchTab">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label text="🎨" styleClass="nav-icon"/>
+            <Label text="Внешний вид" styleClass="settings-tab-text"/>
+        </HBox>
+
+        <HBox fx:id="tabAbout" alignment="CENTER_LEFT" spacing="8"
+              styleClass="settings-tab" onMouseClicked="#switchTab">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label text="ℹ" styleClass="nav-icon"/>
+            <Label text="О программе" styleClass="settings-tab-text"/>
+        </HBox>
+
+        <HBox fx:id="tabData" alignment="CENTER_LEFT" spacing="8"
+              styleClass="settings-tab" onMouseClicked="#switchTab">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label text="🗑" styleClass="nav-icon"/>
+            <Label text="Данные" styleClass="settings-tab-text"/>
+        </HBox>
+    </VBox>
+
+    <!-- Right content area -->
+    <StackPane HBox.hgrow="ALWAYS" maxHeight="Infinity">
+
+        <!-- ── Reminders pane ── -->
+        <ScrollPane fx:id="remindersPane" fitToWidth="true" maxHeight="Infinity"
+                    styleClass="form-scroll">
+            <VBox spacing="20" styleClass="settings-content-area">
+                <padding><Insets top="24" right="24" bottom="16" left="24"/></padding>
+
+                <!-- Birthday section -->
+                <VBox spacing="12">
+                    <Label text="🎂 Дни рождения" styleClass="settings-section-title"/>
+
+                    <Label text="Применить к:" styleClass="settings-group-label"/>
+                    <VBox spacing="6">
+                        <RadioButton fx:id="birthdayRadioAll" text="Все контакты" selected="true">
+                            <toggleGroup><ToggleGroup fx:id="birthdayToggleGroup"/></toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="birthdayRadioLabel" text="По метке" toggleGroup="$birthdayToggleGroup"/>
+                        <RadioButton fx:id="birthdayRadioContacts" text="Выбранные контакты" toggleGroup="$birthdayToggleGroup"/>
+                    </VBox>
+
+                    <!-- Label combo (hidden by default) -->
+                    <HBox fx:id="birthdayLabelBox" spacing="8" alignment="CENTER_LEFT"
+                          managed="false" visible="false">
+                        <Label text="Метка:" styleClass="field-label"/>
+                        <ComboBox fx:id="birthdayLabelCombo" prefWidth="200"/>
+                    </HBox>
+
+                    <!-- Contact search (hidden by default) -->
+                    <VBox fx:id="birthdayContactsBox" spacing="6"
+                          managed="false" visible="false">
+                        <Label text="Поиск контактов:" styleClass="field-label"/>
+                        <TextField fx:id="birthdayContactSearch" promptText="Начните вводить имя…"
+                                   styleClass="form-field"/>
+                        <FlowPane fx:id="birthdaySelectedContactsFlow" hgap="6" vgap="4"/>
+                    </VBox>
+
+                    <!-- Days before chips -->
+                    <Label text="Напомнить за N дней:" styleClass="settings-group-label"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="birthdayDaysField" prefWidth="80"
+                                   promptText="Кол-во дней" styleClass="form-field"/>
+                        <Button text="Добавить" styleClass="btn-settings-save"
+                                onAction="#onBirthdayAddDay"/>
+                    </HBox>
+                    <FlowPane fx:id="birthdayChipsFlow" hgap="6" vgap="6"/>
+
+                    <CheckBox fx:id="birthdayRemindOnDay" text="Напомнить в сам день" selected="true"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="Сохранить" styleClass="btn-settings-save"
+                                onAction="#onBirthdaySave"/>
+                        <Label fx:id="birthdaySavedLabel" styleClass="settings-saved-label"
+                               text="" managed="true" visible="true"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Separator -->
+                <Region prefHeight="1" maxWidth="Infinity"
+                        style="-fx-background-color: rgba(124,58,237,0.12);"/>
+
+                <!-- Events section -->
+                <VBox spacing="12">
+                    <Label text="🗓 События" styleClass="settings-section-title"/>
+
+                    <!-- Days before chips -->
+                    <Label text="Напомнить за N дней до события:" styleClass="settings-group-label"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="eventDaysField" prefWidth="80"
+                                   promptText="Кол-во дней" styleClass="form-field"/>
+                        <Button text="Добавить" styleClass="btn-settings-save"
+                                onAction="#onEventAddDay"/>
+                    </HBox>
+                    <FlowPane fx:id="eventChipsFlow" hgap="6" vgap="6"/>
+
+                    <CheckBox fx:id="eventRemindOnDay" text="Напомнить в сам день события" selected="true"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="Сохранить" styleClass="btn-settings-save"
+                                onAction="#onEventSave"/>
+                        <Label fx:id="eventSavedLabel" styleClass="settings-saved-label"
+                               text="" managed="true" visible="true"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Separator -->
+                <Region prefHeight="1" maxWidth="Infinity"
+                        style="-fx-background-color: rgba(124,58,237,0.12);"/>
+
+                <!-- Anniversary section -->
+                <VBox spacing="12">
+                    <Label text="📅 Годовщины знакомства" styleClass="settings-section-title"/>
+
+                    <Label text="Применить к:" styleClass="settings-group-label"/>
+                    <VBox spacing="6">
+                        <RadioButton fx:id="anniversaryRadioAll" text="Все контакты" selected="true">
+                            <toggleGroup><ToggleGroup fx:id="anniversaryToggleGroup"/></toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="anniversaryRadioLabel" text="По метке" toggleGroup="$anniversaryToggleGroup"/>
+                        <RadioButton fx:id="anniversaryRadioContacts" text="Выбранные контакты" toggleGroup="$anniversaryToggleGroup"/>
+                    </VBox>
+
+                    <!-- Label combo (hidden by default) -->
+                    <HBox fx:id="anniversaryLabelBox" spacing="8" alignment="CENTER_LEFT"
+                          managed="false" visible="false">
+                        <Label text="Метка:" styleClass="field-label"/>
+                        <ComboBox fx:id="anniversaryLabelCombo" prefWidth="200"/>
+                    </HBox>
+
+                    <!-- Contact search (hidden by default) -->
+                    <VBox fx:id="anniversaryContactsBox" spacing="6"
+                          managed="false" visible="false">
+                        <Label text="Поиск контактов:" styleClass="field-label"/>
+                        <TextField fx:id="anniversaryContactSearch" promptText="Начните вводить имя…"
+                                   styleClass="form-field"/>
+                        <FlowPane fx:id="anniversarySelectedContactsFlow" hgap="6" vgap="4"/>
+                    </VBox>
+
+                    <!-- Days before chips -->
+                    <Label text="Напомнить за N дней:" styleClass="settings-group-label"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="anniversaryDaysField" prefWidth="80"
+                                   promptText="Кол-во дней" styleClass="form-field"/>
+                        <Button text="Добавить" styleClass="btn-settings-save"
+                                onAction="#onAnniversaryAddDay"/>
+                    </HBox>
+                    <FlowPane fx:id="anniversaryChipsFlow" hgap="6" vgap="6"/>
+
+                    <CheckBox fx:id="anniversaryRemindOnDay" text="Напомнить в сам день" selected="true"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="Сохранить" styleClass="btn-settings-save"
+                                onAction="#onAnniversarySave"/>
+                        <Label fx:id="anniversarySavedLabel" styleClass="settings-saved-label"
+                               text="" managed="true" visible="true"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+
+        <!-- ── Appearance pane ── -->
+        <VBox fx:id="appearancePane" spacing="20" managed="false" visible="false"
+              styleClass="settings-content-area">
+            <padding><Insets top="24" right="24" bottom="16" left="24"/></padding>
+
+            <Label text="Внешний вид" styleClass="settings-section-title"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="theme-row">
+                <padding><Insets top="8" right="0" bottom="8" left="0"/></padding>
+                <Label text="Тёмная тема" styleClass="theme-label" HBox.hgrow="ALWAYS"/>
+                <StackPane fx:id="settingsToggleTrack" onMouseClicked="#toggleSettingsTheme"
+                           prefHeight="24" prefWidth="44" styleClass="toggle-track">
+                    <Region fx:id="settingsToggleThumb" prefHeight="18" prefWidth="18"
+                            styleClass="toggle-thumb" translateX="-10"/>
+                </StackPane>
+            </HBox>
+        </VBox>
+
+        <!-- ── About pane ── -->
+        <VBox fx:id="aboutPane" spacing="14" alignment="TOP_LEFT" managed="false" visible="false"
+              styleClass="settings-content-area">
+            <padding><Insets top="24" right="24" bottom="16" left="24"/></padding>
+
+            <Label text="Linkora" styleClass="settings-section-title"/>
+            <Label text="Версия: 1.0.0" styleClass="settings-group-label"/>
+            <Label text="Менеджер контактов с умными напоминаниями."
+                   styleClass="detail-field-value" wrapText="true"/>
+            <Label text="Дипломный проект, 2026." styleClass="field-label"/>
+        </VBox>
+
+        <!-- ── Data pane ── -->
+        <VBox fx:id="dataPane" spacing="20" alignment="TOP_LEFT" managed="false" visible="false"
+              styleClass="settings-content-area">
+            <padding><Insets top="24" right="24" bottom="16" left="24"/></padding>
+
+            <Label text="Управление данными" styleClass="settings-section-title"/>
+
+            <!-- Danger zone -->
+            <VBox spacing="12" styleClass="danger-zone-box">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="⚠  Опасная зона" styleClass="danger-zone-title"/>
+                <Label text="Следующие действия необратимы. Пожалуйста, убедитесь, что вы понимаете последствия."
+                       styleClass="field-label" wrapText="true"/>
+
+                <Region prefHeight="4"/>
+
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Удалить все контакты" styleClass="settings-group-label"/>
+                        <Label text="Удаляет все контакты, заметки и напоминания безвозвратно."
+                               styleClass="field-label" wrapText="true"/>
+                    </VBox>
+                    <Button text="Удалить все" styleClass="btn-danger"
+                            onAction="#onDeleteAllContacts"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+    </StackPane>
+</HBox>
